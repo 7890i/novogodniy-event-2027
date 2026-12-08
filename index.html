@@ -1,1 +1,46 @@
-
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодний ивент 2027</title>
+<style>
+:root{--red:#a92335;--green:#145b43;--gold:#f4d58a;--cream:#fff8e9;--ink:#24352e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at top,#fff 0,#eaf5ee 48%,#dcebe1 100%);min-height:100vh}
+header{background:linear-gradient(115deg,#851d30,#b52e40 55%,#145b43);color:white;padding:28px 18px 34px;text-align:center;position:relative;overflow:hidden}
+header:before{content:"❄ ✦ ❄ ✧ ❄ ✦ ❄";position:absolute;inset:8px 0 auto;opacity:.5;letter-spacing:16px;font-size:20px}
+h1{font-size:clamp(28px,5vw,46px);margin:18px 0 6px}.sub{opacity:.9}.wrap{max-width:1100px;margin:auto;padding:20px}
+.notice{background:#fff4d8;border:1px solid #e8cf8c;border-radius:14px;padding:12px 15px;margin:16px 0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
+.stat,.panel,.wheel{background:#fff;border:1px solid #dce8df;border-radius:18px;padding:16px;box-shadow:0 6px 20px #163c2810}
+.stat strong{display:block;font-size:22px;color:var(--green)}.stat small{color:#64766b}
+h2{color:var(--green);margin:28px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.wheel h3{margin:0 0 8px;color:var(--red)}.emoji{font-size:36px}.prizes{font-size:14px;line-height:1.55;color:#52655a;min-height:66px}
+button{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#f4e9d8;color:#71452c}.timer{font-size:13px;color:#8a5a25;margin:10px 0}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #edf1ed;padding:12px 0}.task:last-child{border:0}.task p{margin:3px 0;color:#627267;font-size:13px}
+footer{text-align:center;padding:35px 12px;color:#63746a;font-size:13px}
+@media(max-width:520px){.wrap{padding:13px}.task{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header><div>🎄 ✨ 🎅 ✨ 🦌</div><h1>Новогодний ивент 2027</h1><div class="sub">Праздник заданий, открытий и виртуальных подарков</div></header>
+<main class="wrap">
+<div class="notice"><b>Технический этап:</b> это главная страница проекта. Чтобы регистрация, общие балансы и реферальные приглашения работали у всех игроков, следующим шагом подключим защищённый сервер и базу данных. Не вводи здесь пароли и личные данные.</div>
+<section class="stats" id="balances"></section>
+<h2>🎰 Большая новогодняя рулетка</h2>
+<div class="panel"><div class="emoji">💠 🎁 ⭐</div><b>Новогодние жетоны</b><p class="prizes">Виртуальные праздничные награды и игровые валюты. Список наград обновляется ежедневно в 17:00 по Москве.</p><div class="timer">Обновление призов: ежедневно в 17:00 МСК</div><button disabled>Будет доступно после подключения сервера</button></div>
+<h2>🎁 Пять праздничных кейсов</h2><section class="grid" id="cases"></section>
+<h2>📜 Задания на игровые валюты</h2><div class="panel" id="tasks"></div>
+<h2>🔗 Приглашения друзей</h2><div class="panel"><p>У каждого участника будет персональная ссылка. Награда начисляется только после подтверждённой регистрации нового игрока.</p><button disabled>Реферальная ссылка появится после настройки аккаунтов</button></div>
+</main><footer>Новогодний ивент 2027 · Только бесплатные виртуальные игровые награды</footer>
+<script>
+const currencies=[["🌲","Ёлочки"],["❄️","Ледяные кристаллы"],["🔑","Новогодние ключи"],["🗝️","Секретные ключи"],["🎟️","Викторинные билеты"],["💠","Новогодние жетоны"]];
+const cases=[
+["🌲 Ёлочный кейс","Ёлочки","Праздничные стикеры, виртуальные подарки, коллекционные украшения"],
+["❄️ Ледяной кейс","Ледяные кристаллы","Ледяные коллекции, стикерпаки и виртуальные награды"],
+["🔑 Новогодний кейс","Новогодние ключи","Сладости-символы, праздничные коллекции и виртуальные сюрпризы"],
+["🗝️ Секретный кейс","Секретные ключи","Секретные виртуальные подарки и редкие стикерпаки"],
+["🎟️ Викторинный кейс","Викторинные билеты","Награды за новогодние вопросы и праздничные знания"]];
+document.getElementById("balances").innerHTML=currencies.map(c=>'<div class="stat"><strong>'+c[0]+' 0</strong><small>'+c[1]+'</small></div>').join("");
+document.getElementById("cases").innerHTML=cases.map(c=>'<article class="wheel"><div class="emoji">'+c[0].split(" ")[0]+'</div><h3>'+c[0]+'</h3><div class="prizes">'+c[2]+'</div><div class="timer">Бесплатный прокрут: раз в 24 часа</div><button disabled>Открытие включим после подключения сервера</button></article>').join("");
+const tasks=[["Ежедневный вход","💠 Новогодние жетоны"],["Новогодняя викторина","🎟️ Викторинные билеты"],["Найди праздничный символ","🗝️ Секретные ключи"],["Ледяная загадка","❄️ Ледяные кристаллы"],["Собери украшения для ёлки","🌲 Ёлочки"]];
+document.getElementById("tasks").innerHTML=tasks.map((t,i)=>'<div class="task"><div><b>'+t[0]+'</b><p>Награда: '+t[1]+'</p></div><button class="secondary" disabled>Скоро</button></div>').join("");
+</script></body></html>
