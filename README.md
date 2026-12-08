@@ -1,0 +1,1 @@
+# novogodniy-event-2027
